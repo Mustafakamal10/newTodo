@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="dashboard-header">
+    <div>
+      <p class="small-text">Logged in as</p>
+      <p id="user-email" class="dashboard-user"></p>
+    </div>
+    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+  </header>
+
+  <main class="page dashboard-page">
+    <section class="card dashboard-card">
+      <div class="dashboard-top">
+        <div>
+          <h1 class="title">Task Dashboard</h1>
+          <p class="subtitle">Overview of your current workload and task progress.</p>
+        </div>
+        <div class="status-chip">Professional Workflow</div>
+      </div>
+
+      <section class="dashboard-stats">
+        <article class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <strong class="stat-value" id="stat-total">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-value" id="stat-completed">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pending</span>
+          <strong class="stat-value" id="stat-pending">0</strong>
+        </article>
+      </section>
+
+      <form id="todo-form" class="form todo-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="todo-title">Title</label>
+            <input type="text" id="todo-title" placeholder="Task title" required />
+          </div>
+          <div class="form-group">
+            <label for="todo-description">Description</label>
+            <textarea id="todo-description" rows="3" placeholder="Task details"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Task</button>
+      </form>
+
+      <div id="todo-message" class="message"></div>
+
+      <section class="task-list-section">
+        <h2 class="section-title">Your Tasks</h2>
+        <div id="todo-list" class="task-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Edit Task</h3>
+      <form id="edit-form" class="form">
+        <div class="form-group">
+          <label for="edit-title">Title</label>
+          <input type="text" id="edit-title" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-description">Description</label>
+          <textarea id="edit-description" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-edit" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { protectDashboard } from './js/auth.js';
+    import { setupDashboard } from './js/dashboard.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      protectDashboard();
+      setupDashboard();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App | Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="page page-center">
+    <section class="card auth-card">
+      <div class="auth-header">
+        <span class="badge">Create Account</span>
+        <h1 class="title">Join Todo App</h1>
+        <p class="subtitle">Register your account and begin organizing tasks immediately.</p>
+      </div>
+      <form id="register-form" class="form">
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="Create password" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <p class="form-note">
+          Already have an account? <a href="index.html">Login</a>
+        </p>
+      </form>
+      <div id="register-message" class="message"></div>
+    </section>
+  </main>
+  <script type="module">
+    import { redirectIfAuthenticated, setupRegister } from './js/auth.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      redirectIfAuthenticated();
+      setupRegister();
+    });
+  </script>
+</body>
+</html>
